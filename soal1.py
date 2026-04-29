@@ -1,13 +1,15 @@
 def isKabisat(tahun):
-       
-    if (tahun % 400 == 0) or (tahun % 4 == 0 and tahun % 100 != 0):
-        return True   
+    """
+    Menentukan apakah suatu tahun adalah kabisat.
+    Input: int (tahun)
+    Output: bool (True/False)
+    """
+    if (tahun % 4 == 0 and tahun % 100 != 0) or (tahun % 400 == 0):
+        return True
     else:
-        return False  
+        return False
 
-tahun_uji = 2024
-hasil = isKabisat(tahun_uji)
-
-print(f"Apakah tahun {tahun_uji} kabisat? {hasil}")
-
-print(f"Apakah tahun 2023 kabisat? {isKabisat(2023)}")
+# Pengujian Fungsi
+tahun_test = [2020, 2021, 1900, 2000]
+for t in tahun_test:
+    print(f"Apakah {t} tahun kabisat? {isKabisat(t)}")
